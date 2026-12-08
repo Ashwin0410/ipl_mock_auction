@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowSports IPL Mini Auction 2027 · Live</title>
+<link rel="stylesheet" href="/static/game.css">
+<style>
+:root { --spot: #FFD75E; }
+.arena {
+  height: 100vh; position: relative; overflow: hidden;
+  background:
+    radial-gradient(90% 90% at 70% 28%, color-mix(in srgb, var(--spot) 26%, #0A0802) 0%, #1A1406 38%, transparent 72%),
+    linear-gradient(165deg, #141003 0%, #0A0802 70%);
+  color: #FFF6DC;
+  transition: background 0.8s ease;
+}
+.lotghost {
+  position: absolute; bottom: -70px; left: 30px;
+  font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800;
+  font-size: 360px; line-height: 1; letter-spacing: -8px;
+  color: rgba(255,246,220,0.035); pointer-events: none;
+}
+.shaft {
+  position: absolute; top: 0; right: 180px; width: 300px; height: 100vh;
+  background: linear-gradient(200deg, color-mix(in srgb, var(--spot) 55%, transparent) 0%, transparent 60%);
+  opacity: 0.16; transform: skewX(-14deg); pointer-events: none;
+  transition: background 0.8s ease;
+}
+</style>
+</head>
+<body>
+<div class="arena" id="arena">
+  <div class="lotghost" id="lotghost"></div>
+  <div class="shaft"></div>
+
+  <div class="inner" style="height: 100vh; display: flex; flex-direction: column; padding: 26px 40px 20px">
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; align-items: baseline; gap: 14px">
+        <span class="bc it" style="font-weight: 800; font-size: 26px; letter-spacing: 2px"><span style="color: var(--spot)">GROW</span>SPORTS</span>
+        <span class="lbl" style="letter-spacing: 4px">IPL Mini Auction 2027</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <span id="soundbtn" onclick="enableSound()" class="lbl" style="cursor: pointer; letter-spacing: 2px; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px">SOUND ON</span>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #FF6B5A">
+          <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--live); box-shadow: 0 0 12px var(--live); display: inline-block"></span>LIVE</span>
+        <span class="lbl" id="topmeta" style="letter-spacing: 3px"></span>
+      </div>
+    </div>
+
+    <div id="main" style="flex: 1; display: flex; align-items: center; gap: 60px"></div>
+
+    <div id="strip" style="display: flex; gap: 10px"></div>
+  </div>
+</div>
+
+<div id="soldlayer" style="display: none"></div>
+
+<script src="/static/stage.js"></script>
+</body>
+</html>

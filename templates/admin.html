@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host Control · GrowSports Auction</title>
+<link rel="stylesheet" href="/static/game.css">
+<style>
+:root { --acc: #FFD75E; --acc2: #D9A400; --bg1: #241B02; --bg2: #141003; --bg3: #0A0802; --tx: #FFF6DC; }
+.panel { background: rgba(255,246,220,0.04); border: 1px solid rgba(255,246,220,0.1); padding: 16px; }
+.qrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; cursor: pointer; border-bottom: 1px solid rgba(255,246,220,0.06); }
+.qrow:hover { background: rgba(255,215,94,0.08); }
+.qrow.current { background: rgba(255,215,94,0.14); border-left: 3px solid var(--acc); }
+.ctl { flex: 1; height: 54px; display: flex; align-items: center; justify-content: center; transform: skewX(-12deg); cursor: pointer; border: 1px solid rgba(255,246,220,0.2); }
+.ctl > span { transform: skewX(12deg); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 2px; color: rgba(255,246,220,0.8); }
+.ctl:hover { background: rgba(255,246,220,0.06); }
+.ctl.red { border-color: rgba(255,68,51,0.5); background: rgba(255,68,51,0.1); }
+.ctl.red > span { color: #FF8A7A; }
+.ctl.gold { border: none; background: linear-gradient(90deg, #FFE89A, #D9A400); box-shadow: 0 0 26px rgba(255,215,90,0.4); flex: 1.5; }
+.ctl.gold > span { color: #241A00; font-size: 20px; }
+.topbtn { transform: skewX(-12deg); border: 1px solid rgba(255,246,220,0.25); padding: 8px 16px; cursor: pointer; }
+.topbtn > span { display: inline-block; transform: skewX(12deg); font-size: 11px; font-weight: 700; letter-spacing: 2px; color: rgba(255,246,220,0.75); }
+.topbtn:hover { background: rgba(255,246,220,0.06); }
+input[type=text] { width: 100%; height: 40px; border: 1px solid rgba(255,246,220,0.2); background: rgba(0,0,0,0.3); color: var(--tx); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 0 12px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="world" style="min-height: 100vh">
+  <div class="ghost" style="font-size: 240px; top: 40vh">HOST</div>
+
+  <div class="inner" style="display: flex; flex-direction: column; min-height: 100vh">
+
+    <div style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid rgba(255,215,94,0.2)">
+      <div style="display: flex; align-items: baseline; gap: 14px">
+        <span class="bc it" style="font-weight: 800; font-size: 22px; letter-spacing: 2px"><span style="color: var(--acc)">GROW</span>SPORTS</span>
+        <span class="lbl" style="letter-spacing: 3px">Host control</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span class="lbl" id="remaining" style="letter-spacing: 2px"></span>
+        <div class="topbtn" id="pacebtn" onclick="togglePace()"><span>PACE: NORMAL</span></div>
+        <div class="topbtn" id="pausebtn" onclick="togglePause()"><span>PAUSE</span></div>
+        <div class="topbtn" onclick="window.location='/api/backup/'+window.CODE"><span>BACKUP</span></div>
+      </div>
+    </div>
+
+    <div style="flex: 1; display: grid; grid-template-columns: 300px 1fr 330px; gap: 14px; padding: 14px 22px 20px; align-items: start">
+
+      <div class="panel" style="display: flex; flex-direction: column; gap: 9px">
+        <span class="lbl">Player queue</span>
+        <input id="q" type="text" placeholder="Search 282 players" oninput="renderQueue()">
+        <div style="display: flex; gap: 6px">
+          <div class="topbtn" style="flex: 1; text-align: center; padding: 6px 0" onclick="mode='sets';renderQueue()"><span>SETS</span></div>
+          <div class="topbtn" style="flex: 1; text-align: center; padding: 6px 0" onclick="loadRequests()"><span>REQ</span></div>
+          <div class="topbtn" style="flex: 1; text-align: center; padding: 6px 0" onclick="mode='unsold';renderQueue()"><span>UNSOLD</span></div>
+          <div class="topbtn" style="flex: 1; text-align: center; padding: 6px 0" onclick="mode='data';renderQueue()"><span>DATA</span></div>
+        </div>
+        <div id="queue" style="max-height: 62vh; overflow-y: auto"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div class="panel" id="lotpanel" style="min-height: 110px"></div>
+        <div class="panel">
+          <span class="lbl">Bid log</span>
+          <div id="bidlog" style="max-height: 30vh; overflow-y: auto; margin-top: 6px"></div>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <div class="ctl" onclick="act('undo')"><span>UNDO BID</span></div>
+          <div class="ctl" onclick="act('reauction')"><span>RE-AUCTION</span></div>
+          <div class="ctl red" onclick="act('unsold')"><span>UNSOLD</span></div>
+          <div class="ctl gold" id="soldbtn" onclick="act('sold')"><span>SOLD</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between">
+          <span class="lbl">Franchises</span>
+          <span class="lbl">purse · slots</span>
+        </div>
+        <div id="teams" style="margin-top: 8px"></div>
+        <div style="font-size: 10px; color: rgba(255,246,220,0.4); margin-top: 10px">Click a purse to edit it</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.CODE = "{{ code }}";
+</script>
+<script src="/static/admin.js"></script>
+</body>
+</html>

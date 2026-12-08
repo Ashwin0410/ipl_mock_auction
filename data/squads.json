@@ -1,0 +1,958 @@
+{
+ "note": "retained squads after retention day and deadline trades, transcribed from published team-wise lists. role is a manual tag for the balance bars: BAT, BOWL, AR, WK, or null where unsure (fix in admin). overseas true means counts against the 8 limit. verify all on 9 Dec evening when the trade window closes.",
+ "CSK": [
+  {
+   "name": "Akeal Hosein",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Anshul Kamboj",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Ayush Mhatre",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Dewald Brevis",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Gurjapneet Singh",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Jack Edwards",
+   "role": "AR",
+   "overseas": true,
+   "traded": true
+  },
+  {
+   "name": "Jamie Overton",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Kartik Sharma",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Liam Livingstone",
+   "role": "AR",
+   "overseas": true,
+   "traded": true
+  },
+  {
+   "name": "Mukesh Choudhary",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Noor Ahmad",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Rahul Chahar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Ramakrishna Ghosh",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Ruturaj Gaikwad",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Sanju Samson",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Sarfaraz Khan",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Shivam Dube",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Shreyas Gopal",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Urvil Patel",
+   "role": "WK",
+   "overseas": false
+  }
+ ],
+ "DC": [
+  {
+   "name": "Ashutosh Sharma",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Auqib Nabi",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Axar Patel",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "David Miller",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "KL Rahul",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Kyle Jamieson",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Lungisani Ngidi",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Madhav Tiwari",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Mukesh Kumar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Prithvi Shaw",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Rishabh Pant",
+   "role": "WK",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Sameer Rizvi",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Tripurana Vijay",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Tristan Stubbs",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Vipraj Nigam",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Zeeshan Ansari",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  }
+ ],
+ "GT": [
+  {
+   "name": "Anuj Rawat",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Ashok Sharma",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Glenn Phillips",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Gurnoor Brar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Harshal Patel",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Jason Holder",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Jayant Yadav",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Jos Buttler",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Kagiso Rabada",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Kumar Kushagra",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Manav Suthar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Mohd. Siraj",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Mohd. Arshad Khan",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Nishant Sindhu",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Prasidh Krishna",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "R. Sai Kishore",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Rahul Tewatia",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Rashid Khan",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Sai Sudharsan",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Shubman Gill",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Tom Banton",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Washington Sundar",
+   "role": "AR",
+   "overseas": false
+  }
+ ],
+ "KKR": [
+  {
+   "name": "Angkrish Raghuvanshi",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Anukul Roy",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Cameron Green",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Finn Allen",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Harshit Rana",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Kartik Tyagi",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Manish Pandey",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Prashant Solanki",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Ramandeep Singh",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Rinku Singh",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Rovman Powell",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Sarthak Ranjan",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Saurabh Dubey",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Sunil Narine",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Tim Seifert",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Vaibhav Arora",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Varun Chakaravarthy",
+   "role": "BOWL",
+   "overseas": false
+  }
+ ],
+ "LSG": [
+  {
+   "name": "Abdul Samad",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Aiden Markram",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Akash Singh",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Akshat Raghuvanshi",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Arjun Tendulkar",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Arshin Kulkarni",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Ayush Badoni",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Digvesh Rathi",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Josh Inglis",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Kuldeep Yadav",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Mayank Yadav",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Mitchell Marsh",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Mohsin Khan",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Mukul Choudhary",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Nicholas Pooran",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Prince Yadav",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Sam Curran",
+   "role": "AR",
+   "overseas": true,
+   "traded": true
+  },
+  {
+   "name": "Shahbaz Ahmed",
+   "role": "AR",
+   "overseas": false
+  }
+ ],
+ "MI": [
+  {
+   "name": "Arshdeep Singh",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Ashwani Kumar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Corbin Bosch",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Jasprit Bumrah",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Mitchell Santner",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Naman Dhir",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Quinton de Kock",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Raghu Sharma",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Raj Angad Bawa",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Rohit Sharma",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Ryan Rickelton",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Shardul Thakur",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Sherfane Rutherford",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Suryakumar Yadav",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Tilak Varma",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Will Jacks",
+   "role": "AR",
+   "overseas": true
+  }
+ ],
+ "PBKS": [
+  {
+   "name": "Azmatullah Omarzai",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Ben Dwarshuis",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Cooper Connolly",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Hardik Pandya",
+   "role": "AR",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Harnoor Pannu",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Harpreet Brar",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Marco Jansen",
+   "role": "AR",
+   "overseas": true,
+   "flag": "reported retired after retention day, verify 9 Dec"
+  },
+  {
+   "name": "Marcus Stoinis",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Musheer Khan",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Prabhsimran Singh",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Priyansh Arya",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Shashank Singh",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Shreyas Iyer",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Suryansh Shedge",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Vishnu Vinod",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Vyshak Vijaykumar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Xavier Bartlett",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Yash Thakur",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Yuzvendra Chahal",
+   "role": "BOWL",
+   "overseas": false
+  }
+ ],
+ "RR": [
+  {
+   "name": "Aman Rao Perala",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Brijesh Sharma",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Dasun Shanaka",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Dhruv Jurel",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Donovan Ferreira",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Jofra Archer",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Lhuan-dre Pretorius",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Manimaran Siddharth",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Mohd. Shami",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Nandre Burger",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Ravi Bishnoi",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Ravindra Jadeja",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Riyan Parag",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Sandeep Sharma",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Shubham Dubey",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Sushant Mishra",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Vaibhav Sooryavanshi",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Yash Raj Punja",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Yashasvi Jaiswal",
+   "role": "BAT",
+   "overseas": false
+  }
+ ],
+ "RCB": [
+  {
+   "name": "Abhinandan Singh",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Bhuvneshwar Kumar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Devdutt Padikkal",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Jacob Duffy",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Jitesh Sharma",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Jordan Cox",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Josh Hazlewood",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Kanishk Chouhan",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Krunal Pandya",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Nuwan Thushara",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Phil Salt",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Rajat Patidar",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Rasikh Dar",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Romario Shepherd",
+   "role": "AR",
+   "overseas": true
+  },
+  {
+   "name": "Suyash Sharma",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Tim David",
+   "role": "BAT",
+   "overseas": true
+  },
+  {
+   "name": "Venkatesh Iyer",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Vicky Ostwal",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Virat Kohli",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Yash Dayal",
+   "role": "BOWL",
+   "overseas": false
+  }
+ ],
+ "SRH": [
+  {
+   "name": "Abhishek Sharma",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Aniket Verma",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "Brydon Carse",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Eshan Malinga",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Harsh Dubey",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Heinrich Klaasen",
+   "role": "WK",
+   "overseas": true
+  },
+  {
+   "name": "Ishan Kishan",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Khaleel Ahmed",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  },
+  {
+   "name": "Krains Fuletra",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Nathan Ellis",
+   "role": "BOWL",
+   "overseas": true,
+   "traded": true
+  },
+  {
+   "name": "Nitish Kumar Reddy",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Pat Cummins",
+   "role": "BOWL",
+   "overseas": true
+  },
+  {
+   "name": "Praful Hinge",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Sakib Hussain",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Salil Arora",
+   "role": "WK",
+   "overseas": false
+  },
+  {
+   "name": "Shivang Kumar",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Smaran Ravichandran",
+   "role": "BAT",
+   "overseas": false
+  },
+  {
+   "name": "T. Natarajan",
+   "role": "BOWL",
+   "overseas": false,
+   "traded": true
+  }
+ ]
+}

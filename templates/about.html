@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · GrowSports Auction</title>
+<link rel="stylesheet" href="/static/game.css">
+<style>
+:root { --acc: #4ADE80; --acc2: #22B560; --bg1: #11402A; --bg2: #0A2317; --bg3: #07120B; --tx: #EDFBF2; }
+.nav a { text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: rgba(237,251,242,0.45); }
+.nav a.on { color: var(--acc); }
+.nav a.on .under { margin-top: 4px; height: 3px; background: linear-gradient(90deg, var(--acc2), var(--acc)); transform: skewX(-20deg); box-shadow: 0 0 10px rgba(74,222,128,0.6); }
+.award { display: flex; align-items: center; gap: 12px; transform: skewX(-12deg); padding: 11px 14px; }
+.award > div { transform: skewX(12deg); }
+</style>
+</head>
+<body>
+<div class="world">
+  <div class="ghost" style="color: var(--acc)">WIN</div>
+  <div class="inner" style="max-width: 440px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 26px 22px 22px">
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="/" style="text-decoration: none; color: var(--tx)"><span class="bc it" style="font-weight: 800; font-size: 22px; letter-spacing: 2px"><span style="color: var(--acc)">GROW</span>SPORTS<span style="color: #FF8A2A">.</span></span></a>
+      <span style="font-size: 10px; font-weight: 700; letter-spacing: 3px; color: #FF8A8A">DEC 10 + 11</span>
+    </div>
+
+    <div class="nav" style="margin-top: 16px; display: flex; gap: 22px">
+      <a href="/">HOME</a>
+      <a href="/how">HOW TO PLAY</a>
+      <a class="on" href="/about">ABOUT<div class="under"></div></a>
+    </div>
+
+    <div class="bc it" style="margin-top: 24px; font-weight: 800; font-size: 44px; line-height: 0.95; color: #fff">THE EVENT</div>
+
+    <div style="margin-top: 12px; font-size: 13px; line-height: 1.6; color: rgba(237,251,242,0.75)">On December 16, ten IPL franchises walk into ITC Grand Goa with ₹297.95 crore between them. Six days earlier, you do their job first. GrowSports puts you in the owner's chair for a live, full-rules simulation of the real auction: the real 282-player list, your franchise's real squad and real purse, nine rivals bidding against you over two evenings on Zoom.</div>
+
+    <div class="slash" style="margin-top: 16px; background: rgba(74,222,128,0.1); border-left: 3px solid var(--acc); padding: 11px 14px">
+      <div>
+        <div style="font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--acc)">HOW YOU ARE SCORED</div>
+        <div style="margin-top: 4px; font-size: 11px; line-height: 1.55; color: rgba(237,251,242,0.8)">When the real auction ends, your squad goes head to head with your franchise's real signings. Smart buys, money discipline and team balance earn points. Results and trophies on <b style="color: #fff">December 19</b>.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(237,251,242,0.5)">THE SILVERWARE</div>
+
+    <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 9px">
+      <div class="award" style="background: linear-gradient(90deg, rgba(255,200,40,0.16), rgba(255,200,40,0.04)); border-left: 3px solid #FFD75E">
+        <div>
+          <div class="bc" style="font-weight: 800; font-size: 17px; letter-spacing: 1px; color: #FFD75E">CHAMPION OWNER</div>
+          <div style="font-size: 10px; color: rgba(237,251,242,0.7)">Closest to the real thing. Cash prize + trophy certificate</div>
+        </div>
+      </div>
+      <div class="award" style="background: rgba(237,251,242,0.06); border-left: 3px solid rgba(237,251,242,0.5)">
+        <div>
+          <div class="bc" style="font-weight: 800; font-size: 17px; letter-spacing: 1px; color: #fff">RUNNER-UP</div>
+          <div style="font-size: 10px; color: rgba(237,251,242,0.7)">Second-best war room. Cash prize + certificate</div>
+        </div>
+      </div>
+      <div class="award" style="background: rgba(237,251,242,0.05); border-left: 3px solid var(--acc)">
+        <div>
+          <div class="bc" style="font-weight: 800; font-size: 17px; letter-spacing: 1px; color: var(--acc)">BARGAIN HUNTER</div>
+          <div style="font-size: 10px; color: rgba(237,251,242,0.7)">Signed a star for less than the real franchises paid</div>
+        </div>
+      </div>
+      <div class="award" style="background: rgba(237,251,242,0.05); border-left: 3px solid var(--acc)">
+        <div>
+          <div class="bc" style="font-weight: 800; font-size: 17px; letter-spacing: 1px; color: var(--acc)">BEST SQUAD BALANCE</div>
+          <div style="font-size: 10px; color: rgba(237,251,242,0.7)">The most complete team. Textbook auction craft</div>
+        </div>
+      </div>
+      <div class="award" style="background: rgba(237,251,242,0.05); border-left: 3px solid #FF8A2A">
+        <div>
+          <div class="bc" style="font-weight: 800; font-size: 17px; letter-spacing: 1px; color: #FF8A2A">THE SNIPER</div>
+          <div style="font-size: 10px; color: rgba(237,251,242,0.7)">Stole a player at last call. Ice in the veins</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; text-align: center; padding-top: 24px; padding-bottom: 8px">
+      <div style="font-size: 11px; font-weight: 600; color: rgba(237,251,242,0.7)">Every owner takes home a certificate and a personal analytics report on their auction.</div>
+      <div style="margin-top: 10px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(237,251,242,0.45)">GROWSPORTS · LEARN ANALYTICS BY PLAYING</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Play · GrowSports Auction</title>
+<link rel="stylesheet" href="/static/game.css">
+<style>
+:root { --acc: #4ADE80; --acc2: #22B560; --bg1: #11402A; --bg2: #0A2317; --bg3: #07120B; --tx: #EDFBF2; }
+.nav a { text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: rgba(237,251,242,0.45); }
+.nav a.on { color: var(--acc); }
+.nav a.on .under { margin-top: 4px; height: 3px; background: linear-gradient(90deg, var(--acc2), var(--acc)); transform: skewX(-20deg); box-shadow: 0 0 10px rgba(74,222,128,0.6); }
+.how { display: flex; gap: 12px; transform: skewX(-12deg); background: rgba(237,251,242,0.05); padding: 11px 14px; }
+.how > * { transform: skewX(12deg); }
+.how.green { background: rgba(74,222,128,0.1); border-left: 3px solid var(--acc); }
+.how.orange { background: rgba(232,101,10,0.12); border-left: 3px solid #FF8A2A; }
+</style>
+</head>
+<body>
+<div class="world">
+  <div class="ghost" style="color: var(--acc); left: auto; right: -90px">PLAY</div>
+  <div class="inner" style="max-width: 440px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 26px 22px 22px">
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="/" style="text-decoration: none; color: var(--tx)"><span class="bc it" style="font-weight: 800; font-size: 22px; letter-spacing: 2px"><span style="color: var(--acc)">GROW</span>SPORTS<span style="color: #FF8A2A">.</span></span></a>
+      <span style="font-size: 10px; font-weight: 700; letter-spacing: 3px; color: #FF8A8A">DEC 10 + 11</span>
+    </div>
+
+    <div class="nav" style="margin-top: 16px; display: flex; gap: 22px">
+      <a href="/">HOME</a>
+      <a class="on" href="/how">HOW TO PLAY<div class="under"></div></a>
+      <a href="/about">ABOUT</a>
+    </div>
+
+    <div class="bc it" style="margin-top: 24px; font-weight: 800; font-size: 44px; line-height: 0.95; color: #fff">HOW TO PLAY</div>
+    <div style="margin-top: 6px; font-size: 12px; color: rgba(237,251,242,0.65)">Five minutes to learn. Two days to master.</div>
+
+    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 11px">
+      <div class="how">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">01</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">TAKE YOUR SEAT</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Type the team code your mentor gave you. Your screen turns into your franchise.</div>
+        </div>
+      </div>
+      <div class="how">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">02</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">KNOW YOUR NUMBERS</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Top of your screen, always: PURSE is your money, SLOTS is how many players you can still buy, OVERSEAS is your foreign player spots.</div>
+        </div>
+      </div>
+      <div class="how green">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">03</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">RAISE THE PADDLE</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">A player comes up. Want him? Tap the big RAISE button. The price climbs by the official step each tap, and the button always shows exactly what your bid will be. You cannot raise your own bid, wait for a rival to strike first.</div>
+        </div>
+      </div>
+      <div class="how orange">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: #FF8A2A; flex: none">04</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">WATCH THE CLOCKS</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Bidding gone quiet? A 30 second DECISION clock starts, think, then fight or fold. Still quiet? 15 second LAST CALL for every team. Then the hammer falls.</div>
+        </div>
+      </div>
+      <div class="how">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">05</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">KNOW WHEN TO WALK</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Too expensive? Tap LEAVE BID. No shame, champions walk away. You can still jump back in during last call.</div>
+        </div>
+      </div>
+      <div class="how">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">06</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">USE YOUR WAR ROOM</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Between players, scroll. Your squad, your spending, what is left in the pool, and every rival's purse. The smartest bids start here.</div>
+        </div>
+      </div>
+      <div class="how">
+        <span class="bc" style="font-weight: 800; font-size: 22px; color: var(--acc); flex: none">07</span>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff">DAY 2 · THE ACCELERATED ROUND</div>
+          <div style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.7)">Missed someone? Open "Request players" in your war room and name the unsold players you want back. The auctioneer brings them to the block.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 22px; padding-bottom: 10px">
+      <div class="slash" style="background: rgba(74,222,128,0.12); border-left: 3px solid var(--acc); padding: 10px 14px">
+        <span style="font-size: 11px; line-height: 1.5; color: rgba(237,251,242,0.85)"><b style="color: var(--acc)">OWNER'S SECRET:</b> the app never lets you go bankrupt. It always saves enough money for a full squad. So be brave, but watch your per-slot number.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

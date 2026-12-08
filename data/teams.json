@@ -1,0 +1,27 @@
+{
+  "teams": [
+    {"code": "CSK", "name": "Chennai Super Kings", "purse_lakh": 2805, "slots": 6, "overseas_slots": 2, "color": "#F2C018", "text_on_color": "#3A3000"},
+    {"code": "MI", "name": "Mumbai Indians", "purse_lakh": 3260, "slots": 9, "overseas_slots": 2, "color": "#1D6CC4", "text_on_color": "#FFFFFF"},
+    {"code": "RCB", "name": "Royal Challengers Bengaluru", "purse_lakh": 1415, "slots": 5, "overseas_slots": 1, "color": "#DA1818", "text_on_color": "#FFFFFF"},
+    {"code": "KKR", "name": "Kolkata Knight Riders", "purse_lakh": 4165, "slots": 8, "overseas_slots": 3, "color": "#7A3BBE", "text_on_color": "#FFFFFF"},
+    {"code": "RR", "name": "Rajasthan Royals", "purse_lakh": 2705, "slots": 6, "overseas_slots": 3, "color": "#EA1A8C", "text_on_color": "#FFFFFF"},
+    {"code": "SRH", "name": "Sunrisers Hyderabad", "purse_lakh": 4015, "slots": 7, "overseas_slots": 3, "color": "#F26522", "text_on_color": "#FFFFFF"},
+    {"code": "PBKS", "name": "Punjab Kings", "purse_lakh": 1860, "slots": 6, "overseas_slots": 2, "color": "#DD1F2D", "text_on_color": "#FFFFFF"},
+    {"code": "DC", "name": "Delhi Capitals", "purse_lakh": 3950, "slots": 9, "overseas_slots": 4, "color": "#2561AE", "text_on_color": "#FFFFFF"},
+    {"code": "LSG", "name": "Lucknow Super Giants", "purse_lakh": 4745, "slots": 7, "overseas_slots": 3, "color": "#00A5D6", "text_on_color": "#FFFFFF"},
+    {"code": "GT", "name": "Gujarat Titans", "purse_lakh": 875, "slots": 3, "overseas_slots": 2, "color": "#1A2E52", "text_on_color": "#FFFFFF"}
+  ],
+  "rules": {
+    "squad_min": 18,
+    "squad_max": 25,
+    "max_overseas": 8,
+    "increments_lakh": [
+      {"upto_lakh": 100, "step": 5},
+      {"upto_lakh": 200, "step": 10},
+      {"upto_lakh": 500, "step": 20},
+      {"upto_lakh": null, "step": 25}
+    ]
+  },
+  "source": "purses and slots per post-retention deadline-day trade reports, 18-20 Nov 2026",
+  "verify_note": "trade window closes 9 Dec 2026, re-verify purses and squads on 9 Dec evening"
+}
