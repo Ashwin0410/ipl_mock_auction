@@ -39,6 +39,7 @@
         <div class="slash warn" style="padding: 4px 14px"><span class="lbl" style="color: var(--warn2)">Now on the block</span></div>
         <div class="bc it" id="pname" style="margin-top: 10px; font-weight: 800; font-size: 46px; line-height: 0.95; color: #fff; text-shadow: 0 0 36px color-mix(in srgb, var(--acc) 35%, transparent)"></div>
         <div class="lbl" id="pmeta" style="margin-top: 8px; letter-spacing: 2px"></div>
+        <div id="statsheet" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center"></div>
       </div>
 
       <div style="margin-top: 20px; text-align: center">
@@ -83,6 +84,11 @@
       </div>
 
       <div>
+        <div class="lbl">Squad report · the facts</div>
+        <div id="squadreport" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px"></div>
+      </div>
+
+      <div>
         <div class="lbl">The market · still in the pool</div>
         <div id="market" style="margin-top: 8px; display: flex; gap: 8px"></div>
         <div id="marketline" style="margin-top: 7px; font-size: 11px; font-weight: 600; color: var(--dim)"></div>
@@ -96,6 +102,8 @@
       <div>
         <div class="lbl">Full squad</div>
         <div id="squadlist" style="margin-top: 6px"></div>
+        <div class="slash" onclick="downloadSquadCard()" style="margin-top: 14px; display: inline-block; background: linear-gradient(90deg, var(--acc), var(--acc2)); padding: 11px 26px; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--acc) 35%, transparent)">
+          <span class="bc" id="cardbtntext" style="font-weight: 800; font-size: 14px; letter-spacing: 2px">DOWNLOAD MY SQUAD CARD</span></div>
       </div>
 
       <details style="margin-top: 2px">
