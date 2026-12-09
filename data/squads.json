@@ -200,11 +200,6 @@
    "overseas": true
   },
   {
-   "name": "Gurnoor Brar",
-   "role": "BOWL",
-   "overseas": false
-  },
-  {
    "name": "Harshal Patel",
    "role": "BOWL",
    "overseas": false,
@@ -292,6 +287,11 @@
   },
   {
    "name": "Washington Sundar",
+   "role": "AR",
+   "overseas": false
+  },
+  {
+   "name": "Suryansh Shedge",
    "role": "AR",
    "overseas": false
   }
@@ -629,11 +629,6 @@
    "overseas": false
   },
   {
-   "name": "Suryansh Shedge",
-   "role": "AR",
-   "overseas": false
-  },
-  {
    "name": "Vishnu Vinod",
    "role": "WK",
    "overseas": false
@@ -655,6 +650,11 @@
   },
   {
    "name": "Yuzvendra Chahal",
+   "role": "BOWL",
+   "overseas": false
+  },
+  {
+   "name": "Gurnoor Brar",
    "role": "BOWL",
    "overseas": false
   }
