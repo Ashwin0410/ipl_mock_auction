@@ -181,6 +181,31 @@ function render() {
   renderStrip();
 }
 
+function stageCell(label, value) {
+  if (value == null || value === "") return "";
+  return `<span class="slash soft" style="padding: 5px 12px"><span class="lbl" style="font-size: 9px; color: rgba(255,246,220,0.45)">${label}</span>
+    <span style="font-size: 13px; font-weight: 700; color: #FFF6DC; margin-left: 6px">${value}</span></span>`;
+}
+
+function stageStats(p) {
+  const full = PLAYERS[p.id] || p;
+  const caps = [full.test_caps ? full.test_caps + " TEST" : null,
+                full.odi_caps ? full.odi_caps + " ODI" : null,
+                full.t20_caps ? full.t20_caps + " T20I" : null].filter(Boolean).join(" · ");
+  let cells = "";
+  cells += stageCell("AGE", full.age);
+  cells += stageCell("BAT", full.bat);
+  cells += stageCell("BOWL", full.bowl ? full.bowl.replace("RIGHT ARM", "RA").replace("LEFT ARM", "LA") : null);
+  cells += stageCell("CAPS", caps || null);
+  cells += stageCell("IPL", full.ipl_matches != null ? full.ipl_matches + " MATCHES" : null);
+  cells += stageCell("2026", full.team_2026 ? full.team_2026 + (full.ipl_2026_matches ? " · " + full.ipl_2026_matches + " GAMES" : "") : "NOT IN IPL 2026");
+  if (full.career) {
+    if (full.career.runs) cells += stageCell("IPL RUNS", full.career.runs + (full.career.sr ? " · SR " + full.career.sr : ""));
+    if (full.career.wkts) cells += stageCell("IPL WKTS", full.career.wkts + (full.career.econ ? " · ECON " + full.career.econ : ""));
+  }
+  return cells;
+}
+
 function renderMain() {
   const main = document.getElementById("main");
   const lot = S.lot;
@@ -229,9 +254,10 @@ function renderMain() {
       <div style="margin-top: 16px; display: flex; gap: 18px" class="lbl">
         <span style="letter-spacing: 3px">${p.country.toUpperCase()}</span><span style="opacity: 0.3">/</span>
         <span style="letter-spacing: 3px">${p.role}</span><span style="opacity: 0.3">/</span>
-        <span style="letter-spacing: 3px">${p.t20_caps != null ? p.t20_caps + " T20 CAPS" : p.status.toUpperCase()}</span><span style="opacity: 0.3">/</span>
+        <span style="letter-spacing: 3px">${p.status.toUpperCase()}</span><span style="opacity: 0.3">/</span>
         <span style="letter-spacing: 3px">BASE ${fmt(p.base_price_lakh).toUpperCase()}</span>
       </div>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">${stageStats(p)}</div>
     </div>
     <div style="flex: 1; text-align: right">
       <div class="lbl" style="letter-spacing: 5px">Current bid</div>
