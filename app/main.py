@@ -277,12 +277,24 @@ async def action(body: dict):
 async def ws_endpoint(ws: WebSocket):
     await ws.accept()
     sockets.append(ws)
+    who = None
     await ws.send_text(json.dumps({"state": auction.public_state(),
                                    "timer": {"phase": timer["phase"], "deadline": timer["deadline"], "pace": pace["mode"]},
                                    "now": time.time()}))
     try:
         while True:
-            await ws.receive_text()
+            msg = await ws.receive_text()
+            try:
+                data = json.loads(msg)
+            except ValueError:
+                continue
+            code = data.get("hello", "")
+            team = TEAM_CODES.get(str(code).upper())
+            if team and who is None:
+                who = team
+                storage.log_event({"type": "team_connected", "team": who}, auction.lot)
     except WebSocketDisconnect:
         if ws in sockets:
             sockets.remove(ws)
+        if who:
+            storage.log_event({"type": "team_disconnected", "team": who}, auction.lot)
