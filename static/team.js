@@ -53,6 +53,8 @@ async function boot() {
   b.textContent = window.TEAM;
   b.style.background = "radial-gradient(circle at 30% 25%, " + THEME.acc + ", " + THEME.acc2 + " 75%)";
   b.style.color = THEME.badgeBg;
+  const cb = document.getElementById("cardbtntext");
+  if (cb) cb.style.color = THEME.badgeBg;
   b.style.boxShadow = "0 0 22px " + THEME.acc + "66";
   const r = await fetch("/api/players");
   (await r.json()).forEach(p => PLAYERS[p.id] = p);
@@ -89,6 +91,7 @@ async function submitName() {
 function connect() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const ws = new WebSocket(proto + "://" + location.host + "/ws");
+  ws.onopen = () => ws.send(JSON.stringify({hello: window.CODE}));
   ws.onmessage = e => {
     const d = JSON.parse(e.data);
     const old = S;
@@ -173,11 +176,42 @@ function render() {
   else renderWarRoom(me);
 }
 
+function statCell(label, value) {
+  if (value == null || value === "") return "";
+  return `<span class="slash soft" style="padding: 4px 10px"><span class="lbl" style="font-size: 8px; color: rgba(255,255,255,0.45)">${label}</span>
+    <span style="font-size: 11px; font-weight: 700; color: var(--tx); margin-left: 5px">${value}</span></span>`;
+}
+
+function shortBowl(b) {
+  if (!b) return null;
+  return b.replace("RIGHT ARM", "RA").replace("LEFT ARM", "LA").replace("Orthodox", "orth.");
+}
+
+function renderStatSheet(p) {
+  const full = PLAYERS[p.id] || p;
+  const caps = [full.test_caps ? full.test_caps + " TEST" : null,
+                full.odi_caps ? full.odi_caps + " ODI" : null,
+                full.t20_caps ? full.t20_caps + " T20I" : null].filter(Boolean).join(" · ");
+  let cells = "";
+  cells += statCell("AGE", full.age);
+  cells += statCell("BAT", full.bat);
+  cells += statCell("BOWL", shortBowl(full.bowl));
+  cells += statCell("CAPS", caps || (full.status === "Uncapped" ? "UNCAPPED" : null));
+  cells += statCell("IPL", full.ipl_matches != null ? full.ipl_matches + " MATCHES" : null);
+  cells += statCell("2026", full.team_2026 ? full.team_2026 + (full.ipl_2026_matches ? " · " + full.ipl_2026_matches + " GAMES" : "") : "NOT IN IPL 2026");
+  if (full.career) {
+    if (full.career.runs) cells += statCell("IPL RUNS", full.career.runs + (full.career.sr ? " · SR " + full.career.sr : ""));
+    if (full.career.wkts) cells += statCell("IPL WKTS", full.career.wkts + (full.career.econ ? " · ECON " + full.career.econ : ""));
+  }
+  document.getElementById("statsheet").innerHTML = cells;
+}
+
 function renderBattle(me, lot) {
   const p = lot.player;
   document.getElementById("pname").innerHTML = p.name.toUpperCase();
   document.getElementById("pmeta").textContent =
-    (p.country + " · " + p.role + (p.t20_caps ? " · " + p.t20_caps + " T20 CAPS" : "") + " · BASE " + fmt(p.base_price_lakh)).toUpperCase();
+    (p.country + " · " + p.role + " · BASE " + fmt(p.base_price_lakh)).toUpperCase();
+  renderStatSheet(p);
   document.getElementById("price").textContent = lot.price ? fmtCaps(lot.price) : fmtCaps(lot.base);
 
   const outs = lot.out || [];
@@ -343,6 +377,8 @@ function renderWarRoom(me) {
       }).join("")
     : `<div class="lbl">No buys yet · full purse ready</div>`;
 
+  renderSquadReport(me);
+
   const {c, cheapWk} = marketCounts();
   const needWk = (me.roles.WK || 0) < 2;
   document.getElementById("market").innerHTML = [["BAT", c.BAT, false], ["ALL-R", c["ALL-R"], false], ["WK", c.WK, needWk], ["BOWL", c.BOWL, false]].map(([k, n, hot]) => `
@@ -382,6 +418,46 @@ function renderWarRoom(me) {
     S.lot && S.lot.status === "sold" ? "LOT COMPLETE · WAITING FOR THE AUCTIONEER" : "WAITING FOR THE NEXT LOT";
 }
 
+function renderSquadReport(me) {
+  const done = new Set(S.done_ids || []);
+  const pool = Object.values(PLAYERS).filter(p => !done.has(p.id));
+  const lines = [];
+
+  const slots = me.slots_left;
+  if (slots > 0) {
+    lines.push(`${slots} slot${slots > 1 ? "s" : ""} to fill · ${fmt(me.purse_lakh)} left · ${fmt(Math.floor(me.purse_lakh / slots))} per slot`);
+  } else {
+    lines.push(`Squad full · ${fmt(me.purse_lakh)} unspent`);
+  }
+
+  const wk = me.roles.WK || 0;
+  const wkPool = pool.filter(p => p.role === "WICKETKEEPER");
+  if (wk === 0) lines.push(`No wicketkeeper in squad · ${wkPool.length} left in pool (${wkPool.filter(p => p.status === "Capped").length} capped)`);
+  else lines.push(`${wk} wicketkeeper${wk > 1 ? "s" : ""} in squad`);
+
+  lines.push(`Bowling stock: ${me.roles.BOWL || 0} specialist bowlers · ${me.roles.AR || 0} all-rounders`);
+  lines.push(`Batting stock: ${me.roles.BAT || 0} specialist batters`);
+
+  const osLeft = me.overseas_slots_left;
+  const osPool = pool.filter(p => p.overseas).length;
+  lines.push(`Overseas: ${me.overseas_total} of 8 signed · ${osLeft} slot${osLeft === 1 ? "" : "s"} open · ${osPool} overseas players left in pool`);
+
+  if (me.bought.length) {
+    const spent = me.bought.reduce((a, b) => a + b.price_lakh, 0);
+    const top = me.bought.reduce((a, b) => b.price_lakh > a.price_lakh ? b : a);
+    lines.push(`Biggest buy: ${PLAYERS[top.player_id].name} · ${Math.round((top.price_lakh / spent) * 100)}% of your spend`);
+    const capped = me.bought.filter(b => PLAYERS[b.player_id].status === "Capped").length;
+    lines.push(`Auction buys: ${capped} capped · ${me.bought.length - capped} uncapped`);
+  }
+
+  const cappedPool = pool.filter(p => p.status === "Capped").length;
+  lines.push(`Pool remaining: ${pool.length} players · ${cappedPool} capped`);
+
+  document.getElementById("squadreport").innerHTML = lines.map(l =>
+    `<div class="slash soft" style="padding: 7px 12px; border-left: 2px solid var(--acc)">
+      <span style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8)">${l}</span></div>`).join("");
+}
+
 async function tapBid() {
   snd();
   const r = await fetch("/api/bid", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({code: window.CODE})});
@@ -407,6 +483,101 @@ function rqFilter() {
 }
 function rqAdd(id) { if (!picked.includes(id)) picked.push(id); renderPicked(); }
 function rqRemove(id) { picked = picked.filter(x => x !== id); renderPicked(); }
+function downloadSquadCard() {
+  const me = S && S.teams[window.TEAM];
+  if (!me) return;
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+
+  const g = x.createLinearGradient(0, 0, W * 0.4, H);
+  g.addColorStop(0, THEME.bg1); g.addColorStop(0.65, THEME.bg2); g.addColorStop(1, THEME.bg3);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+  x.save();
+  x.globalAlpha = 0.05;
+  x.fillStyle = THEME.acc;
+  x.font = "italic 800 420px 'Barlow Condensed', sans-serif";
+  x.fillText(window.TEAM, W - 420, H - 60);
+  x.restore();
+
+  x.save();
+  x.translate(0, 0); x.transform(1, 0, -0.21, 1, 0, 0);
+  x.fillStyle = THEME.acc; x.fillRect(60, 64, 10, 74);
+  x.globalAlpha = 0.35; x.fillRect(84, 64, 6, 74);
+  x.restore();
+
+  x.fillStyle = "rgba(255,255,255,0.55)";
+  x.font = "700 26px 'DM Sans', sans-serif";
+  x.fillText("GROWSPORTS AUCTION ARENA · IPL 2027 MOCK AUCTION", 110, 96);
+
+  x.fillStyle = "#FFFFFF";
+  x.font = "italic 800 88px 'Barlow Condensed', sans-serif";
+  x.fillText((me.name || window.TEAM).toUpperCase(), 104, 196);
+
+  x.fillStyle = THEME.acc;
+  x.font = "700 34px 'DM Sans', sans-serif";
+  x.fillText("OWNER · " + (window.OWNER || "").toUpperCase(), 106, 248);
+
+  const bought = me.bought || [];
+  x.fillStyle = "rgba(255,255,255,0.45)";
+  x.font = "700 26px 'DM Sans', sans-serif";
+  x.fillText("PLAYERS SIGNED AT AUCTION · " + bought.length, 106, 330);
+
+  const rows = bought.slice(0, 16);
+  const rh = rows.length > 11 ? 52 : 62;
+  rows.forEach((b, i) => {
+    const p = PLAYERS[b.player_id] || {};
+    const y = 380 + i * rh;
+    x.save();
+    x.transform(1, 0, -0.21, 1, 0, 0);
+    x.globalAlpha = 0.1; x.fillStyle = THEME.acc;
+    x.fillRect(130, y - 34, 820, rh - 10);
+    x.restore();
+    x.fillStyle = "#FFFFFF";
+    x.font = "italic 700 " + (rh > 55 ? 40 : 34) + "px 'Barlow Condensed', sans-serif";
+    x.fillText((p.name || "").toUpperCase(), 130, y);
+    x.fillStyle = THEME.acc;
+    x.font = "800 " + (rh > 55 ? 34 : 30) + "px 'DM Sans', sans-serif";
+    x.textAlign = "right";
+    x.fillText(fmt(b.price_lakh), 950, y);
+    x.textAlign = "left";
+    x.fillStyle = "rgba(255,255,255,0.4)";
+    x.font = "600 20px 'DM Sans', sans-serif";
+    x.fillText((p.role || "") + (p.overseas ? " · OVERSEAS" : ""), 132, y + 24 - (rh > 55 ? 0 : 4));
+  });
+  if (!bought.length) {
+    x.fillStyle = "rgba(255,255,255,0.35)";
+    x.font = "italic 700 44px 'Barlow Condensed', sans-serif";
+    x.fillText("THE WAR CHEST IS FULL. THE HUNT BEGINS.", 130, 430);
+  }
+
+  const spent = bought.reduce((a, b) => a + b.price_lakh, 0);
+  const fy = H - 150;
+  x.fillStyle = "rgba(255,255,255,0.45)";
+  x.font = "700 26px 'DM Sans', sans-serif";
+  x.fillText("SPENT", 106, fy);
+  x.fillText("PURSE LEFT", 460, fy);
+  x.fillText("SQUAD SIZE", 820, fy);
+  x.font = "800 56px 'DM Sans', sans-serif";
+  x.fillStyle = "#FFFFFF";
+  x.fillText(fmt(spent) || "₹0 L", 106, fy + 62);
+  x.fillStyle = THEME.acc;
+  x.fillText(fmt(me.purse_lakh), 460, fy + 62);
+  x.fillStyle = "#FFFFFF";
+  x.fillText(String((me.retained ? me.retained.length : 0) + bought.length), 820, fy + 62);
+
+  const link = document.createElement("a");
+  link.download = window.TEAM + "-squad-" + (window.OWNER || "owner").replace(/\s+/g, "-") + ".png";
+  cv.toBlob(b => {
+    link.href = URL.createObjectURL(b);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  });
+  snd();
+}
+
 function renderPicked() {
   document.getElementById("rqchosen").innerHTML = picked.map(id =>
     `<span class="slash soft" onclick="rqRemove(${id})" style="padding: 5px 12px; cursor: pointer"><span style="font-size: 11px; font-weight: 700">${PLAYERS[id].name} x</span></span>`).join("");
